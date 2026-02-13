@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Valentine Surprise</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#2E8B57">
+    <meta name="description" content="A special Valentine's surprise from Musembi to Domitilah">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Allura&display=swap" rel="stylesheet">
+    
+    <!-- Prevent Font Changes on Mobile -->
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Dancing Script';
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Allura';
+            font-display: swap;
+        }
+        
+        /* Lock fonts until fully loaded */
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        }
+        
+        .message-card {
+            font-family: 'Allura', 'Dancing Script', cursive !important;
+        }
+        
+        .message-signature {
+            font-family: 'Dancing Script', cursive !important;
+        }
+    </style>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Valentine Surprise">
+    <!-- Android PWA Support -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAAAsTAAALEwEAmpwYAAABfUlEQVR4nO3QMQEAAADCoPVPbQhfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwN3TAATX78/0AAAAASUVORK5CYII=">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAmklEQVR4nGNgGAWjYBSMglEwCkbBKBgFo4BxMExX8Az+85+BYRi4YVAAjDo6Ov4zMDD8Z2BgeDBYfBgUAKxI2B/dUZQ2nJGR8T8TE9N/Zmbm/6ysrP/Z2Nj+c3Bw/Ofk5PzPxcX1n5ub+z8PD89/Xl7e/3x8fP/5+fn/CwgI/BcUFBxIAACM7R/EluuF5gAAAABJRU5ErkJggg==">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-hearts"></div>
+    <div class="particles-container"></div>
+    
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Splash Screen -->
+        <div class="splash-screen" id="splashScreen">
+            <div class="splash-content">
+                <div class="heart-pulse">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2>Loading...</h2>
+                <p>Preparing something special for you</p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header Section -->
+            <header class="app-header">
+                <h1 class="app-title">A SSPECIAL VALENTINES GIFT</h1>
+                <p class="app-subtitle">My Love</p>
+                <div class="valentine-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </header>
+            
+            <!-- Main Button Section -->
+            <section class="button-section">
+                <button class="main-button" id="revealButton">
+                    <i class="fas fa-heart-circle-plus"></i>
+                    <span>Tap to Open My Heart</span>
+                </button>
+                <p class="button-hint">A heartfelt message awaits you</p>
+            </section>
+            
+            <!-- Message Card (Initially Hidden) -->
+            <section class="message-section">
+                <div class="message-card hidden" id="messageCard">
+                    <div class="message-header">
+                        <h3><i class="fas fa-heart"></i> To My Dearest Domitilah</h3>
+                        <div class="message-date">February 14, 2025</div>
+                    </div>
+                    
+                    <div class="message-body">
+                        <div class="typing-container">
+                            <p id="typedMessage"></p>
+                            <span class="typing-cursor"></span>
+                        </div>
+                        
+                        <div class="message-signature">
+                            <button class="signature-button" id="signatureButton">
+                                Forever Yours, Musembi
+                                <i class="fas fa-feather-pointed"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Final Message (Initially Hidden) -->
+                <div class="final-message hidden" id="finalMessage">
+                    <div class="final-content">
+                        <i class="fas fa-heart-circle-check"></i>
+                        <h3>You Have My Heart</h3>
+                        <p>Every beat sings your name, Domitilah</p>
+                        <div class="final-signature">
+                            <p>With all my love,</p>
+                            <h4>Musembi</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Footer -->
+            <footer class="app-footer">
+                <p>Made with <i class="fas fa-heart"></i> by Musembi for Domitilah</p>
+                <p class="footer-note">A timeless digital expression of love</p>
+            </footer>
+        </main>
+    </div>
+    
+    <!-- Font Loading Script -->
+    <script>
+        // Ensure fonts are loaded before rendering
+        if ('fonts' in document) {
+            Promise.all([
+                document.fonts.load('300 14px "Poppins"'),
+                document.fonts.load('400 14px "Poppins"'),
+                document.fonts.load('500 14px "Poppins"'),
+                document.fonts.load('600 14px "Poppins"'),
+                document.fonts.load('700 14px "Poppins"'),
+                document.fonts.load('400 14px "Dancing Script"'),
+                document.fonts.load('500 14px "Dancing Script"'),
+                document.fonts.load('600 14px "Dancing Script"'),
+                document.fonts.load('700 14px "Dancing Script"'),
+                document.fonts.load('400 14px "Allura"')
+            ]).then(() => {
+                document.documentElement.style.fontLoadingComplete = 'true';
+            });
+        }
+    </script>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered successfully:', registration);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
